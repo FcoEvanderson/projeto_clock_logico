@@ -1,0 +1,178 @@
+/* ========================= */
+/* styles.css */
+/* ========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background:
+    linear-gradient(
+      135deg,
+      #0f172a,
+      #111827,
+      #1e293b
+    );
+
+  font-family: Arial, sans-serif;
+}
+
+#bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.glass-card {
+  background: rgba(255,255,255,0.05);
+
+  backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  border-radius: 24px;
+
+  padding: 30px;
+
+  box-shadow:
+    0 0 25px rgba(0,255,255,0.08);
+}
+
+.clock-box {
+  text-align: center;
+  width: 100%;
+  max-width: 500px;
+}
+
+.digital-clock {
+  font-size: 2.5rem;
+  color: #22d3ee;
+  font-weight: bold;
+
+  text-shadow:
+    0 0 15px rgba(34,211,238,0.7);
+}
+
+.section-title {
+  font-size: 1.7rem;
+  font-weight: bold;
+  color: #22d3ee;
+  margin-bottom: 25px;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: #67e8f9;
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  color: #d1d5db;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+
+  border-radius: 12px;
+
+  background: rgba(255,255,255,0.08);
+
+  border: 1px solid rgba(255,255,255,0.1);
+
+  color: white;
+}
+
+input:focus {
+  outline: none;
+
+  border-color: #22d3ee;
+
+  box-shadow:
+    0 0 12px rgba(34,211,238,0.4);
+}
+
+.sync-button {
+  width: 100%;
+  margin-top: 30px;
+
+  padding: 14px;
+
+  border-radius: 16px;
+
+  font-size: 1rem;
+  font-weight: bold;
+
+  background: linear-gradient(
+    90deg,
+    #06b6d4,
+    #0891b2
+  );
+
+  transition: 0.3s ease;
+
+  box-shadow:
+    0 0 20px rgba(34,211,238,0.3);
+}
+
+.sync-button:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 0 30px rgba(34,211,238,0.6);
+}
+
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.custom-table th {
+  background: rgba(34,211,238,0.15);
+  color: #67e8f9;
+  padding: 14px;
+}
+
+.custom-table td {
+  padding: 14px;
+
+  border-top:
+    1px solid rgba(255,255,255,0.08);
+
+  text-align: center;
+}
+
+.positive {
+  color: #4ade80;
+  font-weight: bold;
+}
+
+.negative {
+  color: #f87171;
+  font-weight: bold;
+}
+
+.info-box {
+  margin-top: 25px;
+
+  padding: 20px;
+
+  border-radius: 16px;
+
+  background:
+    rgba(34,211,238,0.08);
+
+  color: #cbd5e1;
+
+  line-height: 1.6;
+}

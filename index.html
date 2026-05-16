@@ -1,0 +1,179 @@
+<!-- ========================= -->
+<!-- index.html -->
+<!-- ========================= -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Clock Lógico - Algoritmo de Berkeley</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body class="text-white overflow-x-hidden">
+
+  <!-- Canvas ThreeJS -->
+  <canvas id="bg"></canvas>
+
+  <main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-10 gap-8">
+
+    <!-- Clock -->
+    <div class="glass-card clock-box">
+      <h1 class="text-3xl font-bold text-cyan-400 mb-2">
+        Clock Lógico Distribuído
+      </h1>
+
+      <p class="text-gray-300 text-sm">
+        Simulação do Algoritmo de Berkeley
+      </p>
+
+      <div id="digitalClock" class="digital-clock mt-4">
+        00:00:00
+      </div>
+    </div>
+
+    <!-- DIV 1 -->
+    <section class="glass-card w-full max-w-5xl">
+
+      <h2 class="section-title">
+        Entrada de Relógios e Eventos
+      </h2>
+
+      <div class="grid md:grid-cols-2 gap-8">
+
+        <!-- Relógios -->
+        <div>
+          <h3 class="subtitle">Relógios</h3>
+
+          <div class="space-y-4">
+
+            <div>
+              <label>Horário do Servidor</label>
+              <input type="time" id="serverTime" value="10:00">
+            </div>
+
+            <div>
+              <label>Cliente 1</label>
+              <input type="time" id="client1Time" value="10:05">
+            </div>
+
+            <div>
+              <label>Cliente 2</label>
+              <input type="time" id="client2Time" value="09:55">
+            </div>
+
+            <div>
+              <label>Cliente 3</label>
+              <input type="time" id="client3Time" value="10:12">
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Eventos -->
+        <div>
+          <h3 class="subtitle">Eventos de Requisição</h3>
+
+          <div class="space-y-4">
+
+            <div>
+              <label>Evento Cliente 1</label>
+              <input type="time" id="event1" value="10:08">
+            </div>
+
+            <div>
+              <label>Evento Cliente 2</label>
+              <input type="time" id="event2" value="10:01">
+            </div>
+
+            <div>
+              <label>Evento Cliente 3</label>
+              <input type="time" id="event3" value="10:15">
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <button id="syncButton" class="sync-button">
+        Sincronizar e Ordenar
+      </button>
+
+    </section>
+
+    <!-- DIV 2 -->
+    <section class="glass-card w-full max-w-5xl">
+
+      <h2 class="section-title">
+        Resultados da Sincronização
+      </h2>
+
+      <!-- TABELA 1 -->
+      <div class="mb-10 overflow-x-auto">
+
+        <h3 class="subtitle mb-4">
+          Ajustes de Relógio (Berkeley)
+        </h3>
+
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Métrica</th>
+              <th>Valor</th>
+            </tr>
+          </thead>
+
+          <tbody id="adjustmentsTable">
+            <tr>
+              <td>Hora Média</td>
+              <td>--:--</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- TABELA 2 -->
+      <div class="overflow-x-auto">
+
+        <h3 class="subtitle mb-4">
+          Ordem de Acesso aos Recursos
+        </h3>
+
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Sem Sincronização</th>
+              <th>Com Berkeley</th>
+            </tr>
+          </thead>
+
+          <tbody id="queueTable">
+            <tr>
+              <td>---</td>
+              <td>---</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-box">
+        O algoritmo de Berkeley sincroniza relógios distribuídos calculando
+        uma média entre servidor e clientes, reduzindo inconsistências
+        em sistemas distribuídos.
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
